@@ -1,0 +1,105 @@
+#include "raylib.h"
+
+int main() {
+	// Initialize the library
+	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
+	SetTargetFPS(60);
+
+	char board[3][3] = {
+		{' ', ' ', ' '},
+		{' ', ' ', ' '},
+		{' ', ' ', ' '}
+	};
+
+	char currentPlayer = 'X'; 
+
+
+	// Main game loop
+	while (!WindowShouldClose()) 
+	{
+
+		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+		{
+			int mouseX = GetMouseX();
+			int mouseY = GetMouseY();
+
+			// Check that the click is inside the board. 
+			if (mouseX >= 75 && mouseX < 525 && mouseY >= 150 && mouseY < 600)
+			{
+				int column = (mouseX - 75) / 150;
+				int row = (mouseY - 150) / 150;
+				
+				// Place the X in the board array if the cell is empty
+				if (board[row][column] == ' ')
+				{
+					board[row][column] = currentPlayer;
+
+					// Switch to the other player
+					if (currentPlayer == 'X')
+					{
+						currentPlayer = 'O';
+					}
+					else
+					{
+						currentPlayer = 'X';
+					}
+				}
+			}
+		}
+
+		// board array
+		BeginDrawing();
+
+		ClearBackground(RAYWHITE);
+		DrawText("Tic-Tac-Toe", 180, 40, 32, DARKGRAY);
+
+		if (currentPlayer == 'X')
+		{
+			DrawText("Player X's Turn", 240, 95, 24, RED);
+		}
+		else
+		{
+			DrawText("Player O's Turn", 240, 95, 24, BLUE);
+		}
+
+		// Two vertical lines
+		DrawLine(225, 150, 225, 600, DARKGRAY);
+		DrawLine(375, 150, 375, 600, DARKGRAY);
+
+		// Two horizontal lines
+		DrawLine(75, 300, 525, 300, DARKGRAY);
+		DrawLine(75, 450, 525, 450, DARKGRAY);
+
+
+		for (int row = 0; row < 3; row++)
+		{
+			for (int col = 0; col < 3; col++)
+			{
+				int x = 75 + col * 150;
+				int y = 150 + row * 150;
+
+				if (board[row][col] == 'X')
+				{
+					DrawLine(x + 30, y+ 30, x + 120, y + 120, RED);
+					DrawLine(x + 120, y + 30, x + 30, y + 120, RED);
+				}
+				else if (board[row][col] == 'O')
+				{
+					DrawCircle(x + 75, y + 75, 45, BLUE);
+				}
+				else
+				{
+					DrawRectangle(x + 30, y + 30, 90, 90, LIGHTGRAY);
+				}
+			}
+		}
+
+		EndDrawing();
+	}
+
+
+	// Close the window and clean up
+	CloseWindow();
+	return 0;
+}
+

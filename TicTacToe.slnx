@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="TicTacToe.vcxproj" />
+  <Project Path="TicTacToe.vcxproj" Id="4034652f-3d88-4c4c-a027-d3a5c28ba9e2" />
 </Solution>
