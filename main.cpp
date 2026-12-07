@@ -12,7 +12,7 @@ int main() {
 	};
 
 	char currentPlayer = 'X'; 
-
+	char winner = ' '; // Variable to track the winner
 
 	// Main game loop
 	while (!WindowShouldClose()) 
@@ -33,6 +33,21 @@ int main() {
 				if (board[row][column] == ' ')
 				{
 					board[row][column] = currentPlayer;
+					for (int i = 0; i<3; i++)
+					{
+						if (board[i][0] != ' ' &&
+							board[i][0] == board[i][1] &&
+							board[i][1] == board[i][2])
+						{
+							winner = currentPlayer;
+						}
+					}
+					if (board[0][0] != ' ' &&
+						board[0][0] == board[0][1] &&
+						board[0][1] == board[0][2])
+					{
+						winner = currentPlayer;
+					}
 
 					// Switch to the other player
 					if (currentPlayer == 'X')
@@ -53,7 +68,16 @@ int main() {
 		ClearBackground(RAYWHITE);
 		DrawText("Tic-Tac-Toe", 180, 40, 32, DARKGRAY);
 
-		if (currentPlayer == 'X')
+		// Display the winner or current player's turn. 
+		if (winner == 'X')
+		{
+			DrawText("player X Wins!", 210, 95, 24, RED);
+		}
+		else if (winner == 'O')
+		{
+			DrawText("Player O Wins!", 210, 95, 24, BLUE);
+		}
+		else if (currentPlayer == 'X')
 		{
 			DrawText("Player X's Turn", 240, 95, 24, RED);
 		}
@@ -61,6 +85,7 @@ int main() {
 		{
 			DrawText("Player O's Turn", 240, 95, 24, BLUE);
 		}
+
 
 		// Two vertical lines
 		DrawLine(225, 150, 225, 600, DARKGRAY);
