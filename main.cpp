@@ -33,7 +33,7 @@ int main() {
 				if (board[row][column] == ' ')
 				{
 					board[row][column] = currentPlayer;
-					for (int i = 0; i<3; i++)
+					for (int i = 0; i < 3; i++)
 					{
 						if (board[i][0] != ' ' &&
 							board[i][0] == board[i][1] &&
@@ -42,6 +42,38 @@ int main() {
 							winner = currentPlayer;
 						}
 					}
+
+					// Check for vertical wins. 
+					for (int i = 0; i < 3; i++)
+					{
+						if (board[0][i] != ' ' &&
+							board[1][i] == board[0][i] &&
+							board[2][i] == board[0][i]
+							)
+						{
+							winner = currentPlayer;
+						}
+					}
+
+					// Check for diagonal wins.
+					if (board[0][0] != ' '&&
+						board[0][0] == board[1][1] &&
+						board[1][1] == board[2][2]
+						)
+					{
+						winner = currentPlayer;
+					}
+
+					// Secondary diagonal win
+					if (board[0][2] != ' ' &&
+						board[0][2] == board[1][1] &&
+						board[1][1] == board[2][0]
+						)
+					{
+						winner = currentPlayer;
+					}
+
+
 					if (board[0][0] != ' ' &&
 						board[0][0] == board[0][1] &&
 						board[0][1] == board[0][2])
