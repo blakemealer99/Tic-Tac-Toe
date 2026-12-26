@@ -10,7 +10,31 @@ void DrawGrid()
 	DrawLine(75, 300, 525, 300, DARKGRAY);
 	DrawLine(75, 450, 525, 450, DARKGRAY);
 }
+void DrawBoardCells(const char board[3][3]) 
+{
+	for (int row = 0; row < 3; row++)
+	{
+		for (int col = 0; col < 3; col++)
+		{
+			int x = 75 + col * 150;
+			int y = 150 + row * 150;
 
+			if (board[row][col] == 'X')
+			{
+				DrawLine(x + 30, y + 30, x + 120, y + 120, RED);
+				DrawLine(x + 120, y + 30, x + 30, y + 120, RED);
+			}
+			else if (board[row][col] == 'O')
+			{
+				DrawCircle(x + 75, y + 75, 45, BLUE);
+			}
+			else
+			{
+				DrawRectangle(x + 30, y + 30, 90, 90, LIGHTGRAY);
+			}
+		}
+	}
+}
 int main() {
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
@@ -154,30 +178,8 @@ int main() {
 			DrawText("Player O's Turn", 190, 95, 24, BLUE);
 		}
 		DrawGrid(); 
+		DrawBoardCells(board);
 
-
-		for (int row = 0; row < 3; row++)
-		{
-			for (int col = 0; col < 3; col++)
-			{
-				int x = 75 + col * 150;
-				int y = 150 + row * 150;
-
-				if (board[row][col] == 'X')
-				{
-					DrawLine(x + 30, y+ 30, x + 120, y + 120, RED);
-					DrawLine(x + 120, y + 30, x + 30, y + 120, RED);
-				}
-				else if (board[row][col] == 'O')
-				{
-					DrawCircle(x + 75, y + 75, 45, BLUE);
-				}
-				else
-				{
-					DrawRectangle(x + 30, y + 30, 90, 90, LIGHTGRAY);
-				}
-			}
-		}
 
 		EndDrawing();
 	}
