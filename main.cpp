@@ -205,6 +205,19 @@ void TestResetGame()
 	isDraw = false;
 
 	ResetGame(winningResetTestBoard, currentPlayer, winner, moveCount, isDraw);
+
+	assert(currentPlayer == 'X');
+	assert(winner == ' ');
+	assert(moveCount == 0);
+	assert(isDraw == false);
+	
+	for (int row = 0; row < 3; row++)
+	{
+		for (int column = 0; column < 3; column++)
+		{
+			assert(winningResetTestBoard[row][column] == ' ');
+		}
+	}
 }
 void HandleInput(char board[3][3],
 	char& currentPlayer,
