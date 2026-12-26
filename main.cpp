@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include<cassert>
 
 void DrawGrid()
 {
@@ -96,7 +97,16 @@ char checkWinner(const char board[3][3])
 		}
 	return ' ';
 }
+void TestCheckWinner()
+{
+	char testBoard[3][3] = {
+		{ 'X', 'X', 'X' },
+		{ 'O', 'O', ' ' },
+		{ ' ', ' ', ' ', }
+	};
+	assert(checkWinner(testBoard) == 'X');
 
+}
 void ResetGame(char board[3][3],
 	char& currentPlayer,
 	char& winner,
@@ -167,6 +177,7 @@ void HandleInput(char board[3][3],
 
 
 int main() {
+	TestCheckWinner();
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
 	SetTargetFPS(60);
