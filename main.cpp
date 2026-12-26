@@ -19,6 +19,22 @@ int main() {
 	// Main game loop
 	while (!WindowShouldClose()) 
 	{
+		if (IsKeyPressed(KEY_R))
+		{
+			currentPlayer = 'X';
+			winner = ' ';
+			moveCount = 0;
+			isDraw = false;
+
+			for (int row = 0; row < 3; row++)
+			{
+				for (int column = 0; column < 3; column++)
+				{
+					//Clear the current cell here
+					board[row][column] = ' ';
+				}
+			}
+		}
 
 		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && winner == ' ')
 		{
@@ -47,6 +63,7 @@ int main() {
 							winner = currentPlayer;
 						}
 					}
+
 
 					// Check for vertical wins. 
 					for (int i = 0; i < 3; i++)
