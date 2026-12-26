@@ -119,10 +119,28 @@ void TestCheckWinner()
 		{ ' ', 'O', 'X' },
 		{ 'O', ' ', ' ' }
 	};
+	char emptyTestBoard[3][3] = {
+		{ ' ', ' ', ' ' },
+		{ ' ', ' ', ' ' },
+		{ ' ', ' ', ' ' }
+	};
+	char unfinishedTestBoard[3][3] = {
+		{ 'X', 'O', ' ' },
+		{ ' ', 'X', ' ' },
+		{ 'O', ' ', ' ' }
+	};
+	char drawTestBoard[3][3] = {
+		{ 'X', 'O', 'X' },
+		{ 'X', 'O', 'O' },
+		{ 'O', 'X', 'X' }
+	};
 	assert(checkWinner(testBoard) == 'X');
 	assert(checkWinner(verticalTestBoard) == 'O');
 	assert(checkWinner(diagonalTestBoard) == 'X');
 	assert(checkWinner(secondaryDiagonalTestBoard) == 'O');
+	assert(checkWinner(emptyTestBoard) == ' ');
+	assert(checkWinner(unfinishedTestBoard) == ' ');
+	assert(checkWinner(drawTestBoard) == ' ');
 
 }
 void ResetGame(char board[3][3],
@@ -146,6 +164,20 @@ void ResetGame(char board[3][3],
 			}
 		}
 	//Clear all board cells
+
+}
+void TestResetGame()
+{
+	char resetTestBoard[3][3]{
+		{ 'O', 'X', 'X' },
+		{ 'X', 'X', 'O' },
+		{ 'O', 'O', 'X' }
+	};
+	char currentPlayer = 'O';
+	char winner = ' ';
+	int moveCount = 9;
+	bool isDraw = true;
+	ResetGame(resetTestBoard, currentPlayer, winner, moveCount, isDraw);
 
 }
 void HandleInput(char board[3][3],
