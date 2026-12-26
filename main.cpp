@@ -12,13 +12,15 @@ int main() {
 	};
 
 	char currentPlayer = 'X'; 
-	char winner = ' '; // Variable to track the winner
+	char winner = ' '; 
+	int moveCount = 0;
+	bool isDraw = false;
 
 	// Main game loop
 	while (!WindowShouldClose()) 
 	{
 
-		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && winner == ' ')
 		{
 			int mouseX = GetMouseX();
 			int mouseY = GetMouseY();
@@ -33,6 +35,9 @@ int main() {
 				if (board[row][column] == ' ')
 				{
 					board[row][column] = currentPlayer;
+					moveCount++;
+
+
 					for (int i = 0; i < 3; i++)
 					{
 						if (board[i][0] != ' ' &&
@@ -73,12 +78,10 @@ int main() {
 						winner = currentPlayer;
 					}
 
-
-					if (board[0][0] != ' ' &&
-						board[0][0] == board[0][1] &&
-						board[0][1] == board[0][2])
+					if (moveCount == 9 && winner == ' ')
 					{
-						winner = currentPlayer;
+						//The Game is a Draw!
+						isDraw = true; 
 					}
 
 					// Switch to the other player
@@ -103,19 +106,23 @@ int main() {
 		// Display the winner or current player's turn. 
 		if (winner == 'X')
 		{
-			DrawText("player X Wins!", 210, 95, 24, RED);
+			DrawText("player X Wins!", 190, 95, 24, RED);
 		}
 		else if (winner == 'O')
 		{
-			DrawText("Player O Wins!", 210, 95, 24, BLUE);
+			DrawText("Player O Wins!", 190, 95, 24, BLUE);
+		}
+		else if (isDraw == true)
+		{
+			DrawText("It's a Draw!", 190, 95, 24, BLACK);
 		}
 		else if (currentPlayer == 'X')
 		{
-			DrawText("Player X's Turn", 240, 95, 24, RED);
+			DrawText("Player X's Turn", 190, 95, 24, RED);
 		}
-		else
+		else if (currentPlayer == 'O')
 		{
-			DrawText("Player O's Turn", 240, 95, 24, BLUE);
+			DrawText("Player O's Turn", 190, 95, 24, BLUE);
 		}
 
 
