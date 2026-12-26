@@ -179,6 +179,32 @@ void TestResetGame()
 	bool isDraw = true;
 	ResetGame(resetTestBoard, currentPlayer, winner, moveCount, isDraw);
 
+	assert(currentPlayer == 'X');
+	assert(winner == ' ');
+	assert(moveCount == 0);
+	assert(isDraw == false);
+
+	for (int row = 0; row < 3; row++)
+	{
+		for (int column = 0; column < 3; column++)
+		{
+			// Assert that the current cell is empty
+			assert(resetTestBoard[row][column] == ' ');
+		}
+	}	
+
+	char winningResetTestBoard[3][3] = {
+				{ 'X', 'X', 'X' },
+				{ 'O', 'O', ' ' },
+				{ ' ', ' ', ' ' }
+	};
+
+	currentPlayer = 'O';
+	winner = 'X';
+	moveCount = 5;
+	isDraw = false;
+
+	ResetGame(winningResetTestBoard, currentPlayer, winner, moveCount, isDraw);
 }
 void HandleInput(char board[3][3],
 	char& currentPlayer,
@@ -228,6 +254,7 @@ void HandleInput(char board[3][3],
 
 int main() {
 	TestCheckWinner();
+	TestResetGame();
 
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
