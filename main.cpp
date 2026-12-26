@@ -35,6 +35,95 @@ void DrawBoardCells(const char board[3][3])
 		}
 	}
 }
+void DrawGameStatus(char winner, char currentPlayer, bool isDraw)
+{
+	// Display the winner or current player's turn. 
+	if (winner == 'X')
+	{
+		DrawText("player X Wins!", 190, 95, 24, RED);
+	}
+	else if (winner == 'O')
+	{
+		DrawText("Player O Wins!", 190, 95, 24, BLUE);
+	}
+	else if (isDraw == true)
+	{
+		DrawText("It's a Draw!", 190, 95, 24, BLACK);
+	}
+	else if (currentPlayer == 'X')
+	{
+		DrawText("Player X's Turn", 190, 95, 24, RED);
+	}
+	else if (currentPlayer == 'O')
+	{
+		DrawText("Player O's Turn", 190, 95, 24, BLUE);
+	}
+}
+
+char checkWinner(const char board[3][3])
+{
+	//Check Horizontal Wins
+	for (int i = 0; i < 3; i++)
+	{
+		if (board[i][0] != ' ' &&
+			board[i][0] == board[i][1] &&
+			board[i][1] == board[i][2])
+		{
+			return board[i][0];
+		}
+	}
+	//Check Vertical Wins
+	for (int i = 0; i < 3; i++)
+		if (board[0][i] != ' ' &&
+			board[0][i] == board[1][i] &&
+			board[1][i] == board[2][i])
+		{
+			return board[0][i];
+		}
+	//Check Diagonal Wins
+		if (board[0][0] != ' ' &&
+			board[0][0] == board[1][1] &&
+			board[1][1] == board[2][2])
+		{
+			return board[0][0];
+		}
+
+		if (board[0][2] != ' ' &&
+			board[0][2] == board[1][1] &&
+			board[1][1] == board[2][0])
+		{
+			return board[0][2];
+		}
+	return ' ';
+}
+
+void ResetGame(char board[3][3],
+	char& currentPlayer,
+	char& winner,
+	int& moveCount,
+	bool& isDraw)
+{
+	//Reset game state 
+	if (IsKeyPressed(KEY_R))
+	{
+		currentPlayer = 'X';
+		winner = ' ';
+		moveCount = 0;
+		isDraw = false;
+
+		for (int row = 0; row < 3; row++)
+		{
+			for (int column = 0; column < 3; column++)
+			{
+				//Clear the current cell here
+				board[row][column] = ' ';
+			}
+		}
+	}
+	//Clear all board cells
+
+}
+
 int main() {
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
@@ -57,19 +146,7 @@ int main() {
 	{
 		if (IsKeyPressed(KEY_R))
 		{
-			currentPlayer = 'X';
-			winner = ' ';
-			moveCount = 0;
-			isDraw = false;
-
-			for (int row = 0; row < 3; row++)
-			{
-				for (int column = 0; column < 3; column++)
-				{
-					//Clear the current cell here
-					board[row][column] = ' ';
-				}
-			}
+			ResetGame(board, currentPlayer, winner, moveCount, isDraw);
 		}
 
 		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && winner == ' ')
@@ -101,36 +178,7 @@ int main() {
 					}
 
 
-					// Check for vertical wins. 
-					for (int i = 0; i < 3; i++)
-					{
-						if (board[0][i] != ' ' &&
-							board[1][i] == board[0][i] &&
-							board[2][i] == board[0][i]
-							)
-						{
-							winner = currentPlayer;
-						}
-					}
-
-					// Check for diagonal wins.
-					if (board[0][0] != ' '&&
-						board[0][0] == board[1][1] &&
-						board[1][1] == board[2][2]
-						)
-					{
-						winner = currentPlayer;
-					}
-
-					// Secondary diagonal win
-					if (board[0][2] != ' ' &&
-						board[0][2] == board[1][1] &&
-						board[1][1] == board[2][0]
-						)
-					{
-						winner = currentPlayer;
-					}
-
+					winner = checkWinner(board);
 					if (moveCount == 9 && winner == ' ')
 					{
 						//The Game is a Draw!
@@ -156,27 +204,7 @@ int main() {
 		ClearBackground(RAYWHITE);
 		DrawText("Tic-Tac-Toe", 180, 40, 32, DARKGRAY);
 
-		// Display the winner or current player's turn. 
-		if (winner == 'X')
-		{
-			DrawText("player X Wins!", 190, 95, 24, RED);
-		}
-		else if (winner == 'O')
-		{
-			DrawText("Player O Wins!", 190, 95, 24, BLUE);
-		}
-		else if (isDraw == true)
-		{
-			DrawText("It's a Draw!", 190, 95, 24, BLACK);
-		}
-		else if (currentPlayer == 'X')
-		{
-			DrawText("Player X's Turn", 190, 95, 24, RED);
-		}
-		else if (currentPlayer == 'O')
-		{
-			DrawText("Player O's Turn", 190, 95, 24, BLUE);
-		}
+		DrawGameStatus(winner, currentPlayer, isDraw);
 		DrawGrid(); 
 		DrawBoardCells(board);
 
