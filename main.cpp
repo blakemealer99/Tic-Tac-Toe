@@ -104,8 +104,6 @@ void ResetGame(char board[3][3],
 	bool& isDraw)
 {
 	//Reset game state 
-	if (IsKeyPressed(KEY_R))
-	{
 		currentPlayer = 'X';
 		winner = ' ';
 		moveCount = 0;
@@ -119,10 +117,54 @@ void ResetGame(char board[3][3],
 				board[row][column] = ' ';
 			}
 		}
-	}
 	//Clear all board cells
 
 }
+void HandleInput(char board[3][3],
+	char& currentPlayer,
+	char& winner,
+	int& moveCount,
+	bool& isDraw)
+{
+	if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && winner == ' ')
+	{
+		int mouseX = GetMouseX();
+		int mouseY = GetMouseY();
+
+		// Check that the click is inside the board. 
+		if (mouseX >= 75 && mouseX < 525 && mouseY >= 150 && mouseY < 600)
+		{
+			int column = (mouseX - 75) / 150;
+			int row = (mouseY - 150) / 150;
+
+			// Place the X in the board array if the cell is empty
+			if (board[row][column] == ' ')
+			{
+				board[row][column] = currentPlayer;
+				moveCount++;
+
+				winner = checkWinner(board);
+				if (moveCount == 9 && winner == ' ')
+				{
+					//The Game is a Draw!
+					isDraw = true;
+				}
+
+				// Switch to the other player
+				if (currentPlayer == 'X')
+				{
+					currentPlayer = 'O';
+				}
+				else
+				{
+					currentPlayer = 'X';
+				}
+			}
+		}
+	}
+
+}
+
 
 int main() {
 	// Initialize the library
@@ -148,55 +190,7 @@ int main() {
 		{
 			ResetGame(board, currentPlayer, winner, moveCount, isDraw);
 		}
-
-		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && winner == ' ')
-		{
-			int mouseX = GetMouseX();
-			int mouseY = GetMouseY();
-
-			// Check that the click is inside the board. 
-			if (mouseX >= 75 && mouseX < 525 && mouseY >= 150 && mouseY < 600)
-			{
-				int column = (mouseX - 75) / 150;
-				int row = (mouseY - 150) / 150;
-				
-				// Place the X in the board array if the cell is empty
-				if (board[row][column] == ' ')
-				{
-					board[row][column] = currentPlayer;
-					moveCount++;
-
-
-					for (int i = 0; i < 3; i++)
-					{
-						if (board[i][0] != ' ' &&
-							board[i][0] == board[i][1] &&
-							board[i][1] == board[i][2])
-						{
-							winner = currentPlayer;
-						}
-					}
-
-
-					winner = checkWinner(board);
-					if (moveCount == 9 && winner == ' ')
-					{
-						//The Game is a Draw!
-						isDraw = true; 
-					}
-
-					// Switch to the other player
-					if (currentPlayer == 'X')
-					{
-						currentPlayer = 'O';
-					}
-					else
-					{
-						currentPlayer = 'X';
-					}
-				}
-			}
-		}
+		HandleInput(board, currentPlayer, winner, moveCount, isDraw);
 
 		// board array
 		BeginDrawing();
