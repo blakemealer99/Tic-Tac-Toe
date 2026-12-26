@@ -1,5 +1,16 @@
 #include "raylib.h"
 
+void DrawGrid()
+{
+	// Two vertical lines
+	DrawLine(225, 150, 225, 600, DARKGRAY);
+	DrawLine(375, 150, 375, 600, DARKGRAY);
+
+	// Two horizontal lines
+	DrawLine(75, 300, 525, 300, DARKGRAY);
+	DrawLine(75, 450, 525, 450, DARKGRAY);
+}
+
 int main() {
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
@@ -15,6 +26,7 @@ int main() {
 	char winner = ' '; 
 	int moveCount = 0;
 	bool isDraw = false;
+
 
 	// Main game loop
 	while (!WindowShouldClose()) 
@@ -141,15 +153,7 @@ int main() {
 		{
 			DrawText("Player O's Turn", 190, 95, 24, BLUE);
 		}
-
-
-		// Two vertical lines
-		DrawLine(225, 150, 225, 600, DARKGRAY);
-		DrawLine(375, 150, 375, 600, DARKGRAY);
-
-		// Two horizontal lines
-		DrawLine(75, 300, 525, 300, DARKGRAY);
-		DrawLine(75, 450, 525, 450, DARKGRAY);
+		DrawGrid(); 
 
 
 		for (int row = 0; row < 3; row++)
