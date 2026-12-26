@@ -102,9 +102,27 @@ void TestCheckWinner()
 	char testBoard[3][3] = {
 		{ 'X', 'X', 'X' },
 		{ 'O', 'O', ' ' },
-		{ ' ', ' ', ' ', }
+		{ ' ', ' ', ' ' }
+	};
+	char verticalTestBoard[3][3] = {
+		{ 'X', 'O', 'X' },
+		{ 'X', 'O', ' ' },
+		{ ' ', 'O', ' ' }
+	};
+	char diagonalTestBoard[3][3] = {
+		{ 'X', 'O', ' ' },
+		{ 'O', 'X', ' ' },
+		{ ' ', ' ', 'X' }
+	};
+	char secondaryDiagonalTestBoard[3][3] = {
+		{ 'X', 'X', 'O' },
+		{ ' ', 'O', 'X' },
+		{ 'O', ' ', ' ' }
 	};
 	assert(checkWinner(testBoard) == 'X');
+	assert(checkWinner(verticalTestBoard) == 'O');
+	assert(checkWinner(diagonalTestBoard) == 'X');
+	assert(checkWinner(secondaryDiagonalTestBoard) == 'O');
 
 }
 void ResetGame(char board[3][3],
@@ -178,6 +196,7 @@ void HandleInput(char board[3][3],
 
 int main() {
 	TestCheckWinner();
+
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
 	SetTargetFPS(60);
