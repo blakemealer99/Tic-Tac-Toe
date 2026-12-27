@@ -134,6 +134,14 @@ void BenchmarkCheckWinner()
 	double elapsedTime = std::chrono::duration<double, std::milli>(end - start).count();
 	std::cout << "checksum: " << checksum << '\n';
 	std::cout << "Total Time: " << elapsedTime << " ms\n";
+
+	int totalOperations = iterations * 3;
+	double averageTime = (elapsedTime * 1000000.0) / totalOperations;
+	double operationsPerSecond = totalOperations / (elapsedTime / 1000.0);
+
+	std::cout << "Total Operations: " << totalOperations << '\n';
+	std::cout << "Average Time: " << averageTime << " ns\n";
+	std::cout << "Operations Per Second: " << operationsPerSecond << '\n';
 }
 void TestCheckWinner()
 {
@@ -310,7 +318,7 @@ int main() {
 
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
-	//SetTargetFPS(60);
+	SetTargetFPS(60);
 
 	char board[3][3] = {
 		{' ', ' ', ' '},
