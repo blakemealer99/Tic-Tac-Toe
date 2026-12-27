@@ -312,10 +312,11 @@ void HandleInput(char board[3][3],
 
 
 int main() {
+#ifndef NDEBUG
 	TestCheckWinner();
 	TestResetGame();
-	BenchmarkCheckWinner();
-
+	//BenchmarkCheckWinner();
+#endif
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
 	SetTargetFPS(60);
