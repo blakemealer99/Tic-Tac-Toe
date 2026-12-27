@@ -1,5 +1,8 @@
 #include "raylib.h"
 #include<cassert>
+#include <chrono>
+#include <iostream>
+
 
 void DrawGrid()
 {
@@ -96,6 +99,41 @@ char checkWinner(const char board[3][3])
 			return board[0][2];
 		}
 	return ' ';
+}
+void BenchmarkCheckWinner()
+{
+	char earlyWinBoard[3][3] = {
+		{ 'X', 'X', 'X' },
+		{ 'O', 'O', ' ' },
+		{ ' ', ' ', ' ' }
+	};
+	char lateWinBoard[3][3] = {
+		{ 'X', 'X', 'O' },
+		{ ' ', 'O', 'X' },
+		{ 'O', ' ', ' ' }
+	};
+	char drawBoard[3][3] = {
+		{ 'X', 'O', 'X' },
+		{ 'X', 'O', 'O' },
+		{ 'O', 'X', 'X' }
+	};
+	const int iterations = 1000000;
+	int checksum = 0;
+	volatile auto runCheck = &checkWinner;
+	auto start = std::chrono::steady_clock::now();
+	for (int i = 0; i < iterations; i++)
+	{
+		// Check earlyWinBoard
+		checksum += runCheck(earlyWinBoard);
+		// Check lateWinBoard
+		checksum += runCheck(lateWinBoard);
+		// Check drawBoard
+		checksum += runCheck(drawBoard);
+	}
+	auto end = std::chrono::steady_clock::now();
+	double elapsedTime = std::chrono::duration<double, std::milli>(end - start).count();
+	std::cout << "checksum: " << checksum << '\n';
+	std::cout << "Total Time: " << elapsedTime << " ms\n";
 }
 void TestCheckWinner()
 {
@@ -268,10 +306,11 @@ void HandleInput(char board[3][3],
 int main() {
 	TestCheckWinner();
 	TestResetGame();
+	BenchmarkCheckWinner();
 
 	// Initialize the library
 	InitWindow(600, 600, "Mealer Interactive - Tic Tac Toe");
-	SetTargetFPS(60);
+	//SetTargetFPS(60);
 
 	char board[3][3] = {
 		{' ', ' ', ' '},
@@ -298,11 +337,18 @@ int main() {
 		BeginDrawing();
 
 		ClearBackground(RAYWHITE);
-		DrawText("Tic-Tac-Toe", 180, 40, 32, DARKGRAY);
+		DrawText("Tic-Tac-Toe", 180, 60, 32, DARKGRAY);
 
 		DrawGameStatus(winner, currentPlayer, isDraw);
 		DrawGrid(); 
 		DrawBoardCells(board);
+
+		//FPS Logic
+		DrawFPS(10, 10);
+		
+		float frameTime = GetFrameTime() * 1000.0f;
+
+		DrawText(TextFormat("Frame Time: %.2f ms", frameTime), 10, 30, 20, DARKGRAY);
 
 
 		EndDrawing();
